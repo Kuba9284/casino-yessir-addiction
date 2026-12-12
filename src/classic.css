@@ -1,0 +1,154 @@
+/* ---------- CLASSIC 777 one arm bandit ---------- */
+#classic{position:fixed; inset:0; z-index:120; display:flex; flex-direction:column; gap:8px; padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 12px); background:radial-gradient(ellipse at 50% 28%,#4a0f1c 0%,#1d0610 58%,#070206 100%); color:var(--ink,#f3e9c7); overflow:hidden; user-select:none; -webkit-user-select:none; --cw:min(20.5vw,86px,12vh)}
+#classic[hidden]{display:none!important}
+#classic.opening{animation:clOpen 1s cubic-bezier(.2,.9,.2,1) both}
+#classic.closing{animation:clClose .8s cubic-bezier(.5,0,.8,.3) both; pointer-events:none}
+@keyframes clOpen{from{opacity:0; transform:translateY(60px) scale(.82); filter:blur(8px) brightness(2.2)} to{opacity:1; transform:none; filter:none}}
+@keyframes clClose{from{opacity:1; transform:none} to{opacity:0; transform:translateY(80px) scale(.6); filter:blur(6px) brightness(2)}}
+.clBg{position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(115deg,rgba(255,214,120,.05) 0 2px,transparent 2px 22px); animation:clBgS 12s linear infinite}
+@keyframes clBgS{to{background-position:220px 0}}
+.clRays{position:absolute; left:50%; top:34%; width:150vmax; height:150vmax; margin:-75vmax 0 0 -75vmax; pointer-events:none; opacity:.35; background:repeating-conic-gradient(rgba(255,200,90,.16) 0 6deg,transparent 6deg 18deg); animation:clRay 40s linear infinite; -webkit-mask:radial-gradient(circle,#000 0,transparent 40%); mask:radial-gradient(circle,#000 0,transparent 40%)}
+@keyframes clRay{to{transform:rotate(360deg)}}
+#classic>*{position:relative; z-index:1}
+#classic>.clBg,#classic>.clRays{position:absolute}
+.clH{display:flex; flex-wrap:nowrap; align-items:center; gap:9px; min-height:44px; animation:clDown .6s .1s cubic-bezier(.2,.9,.2,1) both}
+@keyframes clDown{from{opacity:0; transform:translateY(-24px)} to{opacity:1; transform:none}}
+.clT{display:grid; margin-right:auto}
+.clT b{font:900 24px/1 'Barlow Condensed','Arial Narrow',sans-serif; letter-spacing:.08em; color:#ffe7a1; text-shadow:0 0 14px rgba(255,200,90,.85),0 0 30px rgba(255,60,60,.55)}
+.clT small{font:700 9px/1.2 var(--ui,sans-serif); letter-spacing:.34em; color:#e9a0a0}
+.clS{display:grid; text-align:right}
+.clS span{white-space:nowrap; font:800 16px/1 'Barlow Condensed','Arial Narrow',sans-serif; color:#fff3b8}
+.clS small{font:700 8px/1.3 var(--ui,sans-serif); letter-spacing:.2em; text-transform:uppercase; color:#b98a8a}
+#clExit{flex:0 0 auto; margin-left:2px; width:38px; height:38px; font-size:16px}
+.clMain{position:relative; flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; animation:clUp .8s .2s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes clUp{from{opacity:0; transform:translateY(60px) scale(.9)} to{opacity:1; transform:none}}
+#clCab{position:relative; box-sizing:border-box; width:var(--cabw,min(calc(100vw - 72px),330px,calc(100vh - 330px))); padding:18px 16px 14px; border-radius:26px 26px 18px 18px; background:linear-gradient(170deg,#b3202f 0%,#7c0f1c 45%,#4d0710 100%); box-shadow:0 0 0 2px #ffd777,0 0 0 5px #3a0a10,0 0 0 7px #b78a2c,0 24px 60px rgba(0,0,0,.75),inset 0 2px 3px rgba(255,200,200,.35),inset 0 -14px 24px rgba(0,0,0,.45); transition:box-shadow .3s,transform .3s}
+#clCab.tense{animation:clTense .18s linear infinite; box-shadow:0 0 0 2px #fff3b8,0 0 0 5px #3a0a10,0 0 0 7px #ffd777,0 0 70px 12px rgba(255,90,60,.7),0 24px 60px rgba(0,0,0,.75)}
+@keyframes clTense{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1px,1.5px)}75%{transform:translate(-1.5px,-1px)}100%{transform:translate(0,0)}}
+#clCab.payGlow{box-shadow:0 0 0 2px #ffd777,0 0 0 5px #3a0a10,0 0 0 7px #ffe9a8,0 0 80px 14px rgba(255,200,90,.7),0 24px 60px rgba(0,0,0,.75)}
+.clBulbs{position:absolute; left:20px; right:20px; height:8px; background:radial-gradient(circle,#fff6c4 0 2.5px,#ffb12a 3px,transparent 4.5px) 0 0/16px 8px repeat-x; filter:drop-shadow(0 0 4px #ffc447); animation:clBlink .7s steps(2) infinite}
+.clBulbs.t{top:5px} .clBulbs.b{bottom:3px; animation-delay:.35s}
+@keyframes clBlink{50%{opacity:.35}}
+#clSlot{margin:0 0 10px}
+#clWin{position:relative; border-radius:12px; padding:8px; background:linear-gradient(180deg,#d9a93e,#7b5210 50%,#e9c36a); box-shadow:inset 0 0 0 2px #2c1d05,0 2px 0 #ffe9a8; transition:box-shadow .3s}
+#clWin.hit{animation:clHit .5s ease-in-out infinite alternate}
+@keyframes clHit{from{box-shadow:inset 0 0 0 2px #2c1d05,0 0 16px 2px rgba(255,220,100,.7)} to{box-shadow:inset 0 0 0 2px #2c1d05,0 0 44px 10px rgba(255,220,100,1)}}
+.clReels{display:flex; gap:6px; background:#050204; padding:5px; border-radius:8px; box-shadow:inset 0 0 14px #000}
+.clReel{position:relative; flex:1 1 0; min-width:0; aspect-ratio:1/3; overflow:hidden; border-radius:5px; background:linear-gradient(180deg,#d9d2c4,#fff 18%,#fff 82%,#d9d2c4); box-shadow:inset 0 0 12px rgba(0,0,0,.55)}
+.clReel::after{content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 24%,transparent 76%,rgba(0,0,0,.55))}
+.clReel.mv .clStrip{filter:blur(2.2px)}
+.clStrip{will-change:transform}
+.clCell{aspect-ratio:1/1; display:grid; place-items:center; position:relative}
+.clSym{width:86%; height:86%; filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.clCell.win{animation:clCellWin .4s ease-in-out infinite alternate; z-index:2}
+.clCell.win::before{content:''; position:absolute; inset:0; background:radial-gradient(circle,rgba(255,230,120,.85),transparent 70%)}
+@keyframes clCellWin{from{transform:scale(1)} to{transform:scale(1.14) rotate(-3deg)}}
+.clLine{position:absolute; left:4px; right:4px; top:50%; height:3px; margin-top:-1.5px; background:#ff3a3a; box-shadow:0 0 8px #ff3a3a; pointer-events:none; opacity:.8; z-index:3}
+#clWin.hit .clLine{background:#ffe27a; box-shadow:0 0 14px #ffe27a; animation:clBlink .2s steps(2) infinite}
+.clArr{position:absolute; top:50%; width:0; height:0; margin-top:-7px; border:7px solid transparent; z-index:3; filter:drop-shadow(0 0 3px #000)}
+.clArr.l{left:-2px; border-left-color:#ffdf80; border-right:0} .clArr.r{right:-2px; border-right-color:#ffdf80; border-left:0}
+.clGlass{position:absolute; inset:8px; pointer-events:none; border-radius:8px; z-index:4; background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 28%,transparent 70%,rgba(255,255,255,.08))}
+.clAmt{position:absolute; left:50%; top:50%; z-index:6; transform:translate(-50%,-50%) scale(.4); opacity:0; pointer-events:none; white-space:pre; text-align:center; padding:8px 14px; border-radius:12px; font:900 24px/1.1 'Barlow Condensed','Arial Narrow',sans-serif; letter-spacing:.06em; color:#fff3b8; background:rgba(20,4,8,.82); border:2px solid #ffd777; text-shadow:0 0 14px rgba(255,200,90,.9); transition:opacity .25s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.clAmt.on{opacity:1; transform:translate(-50%,-50%) scale(1)}
+.clAmt.t-big,.clAmt.t-super{font-size:26px; box-shadow:0 0 30px rgba(255,200,90,.8)}
+.clAmt.t-mega,.clAmt.t-jackpot{font-size:30px; box-shadow:0 0 50px 8px rgba(255,200,90,1); animation:clAmtP .35s ease-in-out infinite alternate}
+@keyframes clAmtP{to{transform:translate(-50%,-50%) scale(1.12)}}
+#clTray{margin-top:12px}
+#clLever{position:absolute; left:calc(100% - 11px); top:50%; width:34px; height:150px; margin-top:-100px; touch-action:none; cursor:grab; perspective:300px; z-index:2}
+.clMount{position:absolute; left:2px; top:36px; width:18px; height:54px; border-radius:6px; background:linear-gradient(90deg,#444,#eee 45%,#555); box-shadow:0 0 0 1.5px #1a1a1a,0 3px 6px rgba(0,0,0,.6)}
+.clRod{position:absolute; left:8px; top:0; width:8px; height:76px; margin-left:3px; transform-origin:50% 100%; transform-style:preserve-3d; top:-0px; background:linear-gradient(90deg,#777,#fff 45%,#666); border-radius:4px; box-shadow:0 0 0 1px #222; transform-origin:50% 88%; top:12px}
+.clBall{position:absolute; left:50%; top:-22px; width:30px; height:30px; margin-left:-15px; border-radius:50%; background:radial-gradient(circle at 34% 28%,#ff9a9a,#e01c2c 40%,#6a0510 100%); box-shadow:0 0 0 1.5px #2a0208,0 4px 8px rgba(0,0,0,.6),0 0 14px rgba(255,60,60,.6)}
+#clLever.pull .clRod{animation:clPull .85s cubic-bezier(.4,0,.2,1)}
+@keyframes clPull{0%{transform:rotateX(0)} 26%{transform:rotateX(78deg)} 34%{transform:rotateX(74deg)} 70%{transform:rotateX(-8deg)} 85%{transform:rotateX(3deg)} 100%{transform:rotateX(0)}}
+#clLever:not(.pull) .clBall{animation:clBob 1.8s ease-in-out infinite}
+@keyframes clBob{50%{transform:translateY(-3px)}}
+.clPay{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:5px 6px; border-radius:10px; background:rgba(0,0,0,.4); border:1px solid rgba(255,214,120,.25)}
+.clPR{display:flex; flex-direction:column; align-items:center; gap:1px; font:800 10px/1.1 'Barlow Condensed','Arial Narrow',sans-serif; color:#ffe7a1}
+.clPR span{display:flex}.clPR .clSym{width:14px; height:14px; filter:none}
+.clPR.wide{grid-column:1/-1; font:700 9px/1.3 var(--ui,sans-serif); color:#e7c9c9; letter-spacing:.02em}
+.clPR.wide b{color:#ffe7a1}
+.clPR.wide span{display:block; text-align:center}
+#clMsg{min-height:18px; text-align:center; font:700 13px/1.3 var(--ui,sans-serif); color:#ffe7a1; letter-spacing:.04em; transition:transform .25s}
+.clF{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; animation:clUp .8s .35s cubic-bezier(.2,1.1,.3,1) both}
+.clCoins{order:-1; flex:1 0 100%; display:flex; gap:8px; justify-content:center}
+.clChip{position:relative; flex:1 1 0; max-width:80px; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:44px; padding:5px 4px 4px; border-radius:10px; border:1.5px solid rgba(255,214,120,.35); background:rgba(0,0,0,.35); color:#ffe7a1; font:800 11px/1 'Barlow Condensed','Arial Narrow',sans-serif; transition:transform .18s cubic-bezier(.3,1.6,.5,1),border-color .2s,background .2s}
+.clChip i{width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 34% 28%,#fff7c8 0,#f8d870 20%,#dba52e 50%,#a26a14 82%); box-shadow:inset 0 0 0 2px #b8861f,inset 0 0 0 3.4px #fbe9a0,0 0 0 1px #4f3306,0 2px 4px rgba(0,0,0,.5)}
+.clChip.on{transform:translateY(-4px) scale(1.08); border-color:#ffd777; background:rgba(120,20,30,.65); box-shadow:0 0 14px rgba(255,200,90,.6)}
+.clChip.dim{opacity:.45}
+.clChip:active{transform:scale(.92)}
+#clPull{position:relative; min-width:130px; text-align:center; display:grid; gap:1px; padding:8px 18px; font:900 15px/1 'Barlow Condensed','Arial Narrow',sans-serif; letter-spacing:.1em; animation:rdy .9s ease-in-out infinite alternate}
+#clPull small{font:800 9px/1 var(--ui,sans-serif); letter-spacing:.04em}
+#clPull:disabled{animation:none}
+#clSlot.deny .csPlate{animation:csRumble .08s linear 5}
+#clSlot.deny .csLed{background:radial-gradient(circle at 35% 30%,#ffb0a8,#ff2a1b 55%,#6b0b06)!important; box-shadow:0 0 14px 4px rgba(255,40,30,.9)!important}
+.gtile#gCl .gart svg{display:block}
+@media (max-height:700px){ #classic{--cw:min(21vw,80px,12.5vh)} .clPay{display:none} }
+@media (prefers-reduced-motion:reduce){ .clBg,.clRays,.clBulbs{animation:none} }
+/* coin fx must sit above the full-screen overlay */
+body.clOn .pcoin,body.clOn .pspark,body.clOn .cflash,body.clOn .cbeam,body.clOn .cticker,body.clOn .clip,body.clOn .pfloorsh{z-index:140}
+body.clOn .pspark{z-index:141} body.clOn .cticker{z-index:142} body.clOn .clip{z-index:141}
+
+.clRig{position:relative; margin-right:30px}
+#classic{--cw:min(19.5vw,80px,12vh)}
+@media (max-height:700px){ #classic{--cw:min(19vw,74px,11.5vh)} }
+.clRod{left:7px; margin-left:0}
+
+#clWin{width:100%} .clReels{width:100%}
+
+#clWin,.clReels{box-sizing:border-box}
+#clLever{left:calc(100% - 4px)}
+#clSlot .csL{white-space:nowrap; font-size:8px; letter-spacing:.2em}
+/* ---------- every lobby game is a square tile, three rows of two ---------- */
+.games{width:min(440px,100%,max(250px,calc((100dvh - 335px)/1.5)))}
+.gtile,.gtile.gwide{grid-column:auto!important; aspect-ratio:1!important; display:grid!important; justify-items:center; align-content:center; text-align:center!important; gap:3px; padding:8px 8px 10px!important; flex-direction:column}
+.gtile.gwide .gart{margin:0; height:clamp(44px,12vw,64px)} .gtile.gwide .gart svg{width:auto!important; height:100%!important; max-width:100%}
+.gtile.gwide .gtxt{display:grid; gap:3px; justify-items:center; min-width:0}
+.gtile.gwide .gtxt span{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; font-size:11px; line-height:1.25}
+.gtile.gwide .gtxt b{font-size:clamp(18px,5vw,24px)}
+@media (max-height:700px){ .gtile.gwide .gtxt span{display:none} .gtile{aspect-ratio:1!important} }
+#welcome{overflow-y:auto; align-content:safe center}
+
+#clLever.drag .clRod{transform:rotateX(var(--lp,0deg)); transition:none}
+#clLever .clRod{transition:transform .18s ease-out}
+#clLever{z-index:4}
+.gtile,.gtile.gwide{overflow:hidden; min-height:0}
+.gtile.gwide .gart,.gtile .gart{height:clamp(36px,10vw,56px)}
+.gtile.gwide .gtxt span{-webkit-line-clamp:2}
+
+/* ---------- clearer money, AUTO, paytable amounts ---------- */
+.clCap{flex:1 0 100%; order:-2; text-align:center; font:800 11px/1.2 var(--ui,sans-serif); letter-spacing:.16em; text-transform:uppercase; color:#ffe7a1} .clCap b{display:block; margin-top:2px; font-weight:600; letter-spacing:.04em; text-transform:none; color:#c9a8a8}
+.clChip{gap:1px} .clChip span{font:900 16px/1 'Barlow Condensed','Arial Narrow',sans-serif; letter-spacing:.02em; color:#fff3b8} .clChip small{font:700 8px/1 var(--ui,sans-serif); letter-spacing:.02em; color:#c9a8a8} .clChip i{width:26px; height:26px}
+.clChip.on small{color:#ffe7a1}
+.clPR em{font:700 9px/1 var(--ui,sans-serif); font-style:normal; color:#a8e6b4; letter-spacing:.02em}
+#clAuto{padding:8px 12px; font:900 12px/1 'Barlow Condensed','Arial Narrow',sans-serif; letter-spacing:.14em; min-width:62px} #clAuto.on{background:linear-gradient(#ff8a7a,#c4232c); color:#fff; box-shadow:0 0 16px rgba(255,80,80,.7); animation:rdy .6s ease-in-out infinite alternate}
+#clPull{min-width:130px}
+.clS{min-width:0}
+#clMsg{min-height:30px; padding:0 14px}
+.clF .mgBal{margin-right:auto}
+.clT b{font-size:21px} .clS span{font-size:14px} .clH{gap:8px}
+/* ---------- bigger lobby tiles and icons ---------- */
+.games{width:min(520px,100%)!important; gap:12px}
+#welcome{padding-left:12px!important; padding-right:12px!important}
+.gtile,.gtile.gwide{padding:10px 8px 12px!important; gap:4px}
+.gtile .gart,.gtile.gwide .gart{height:clamp(58px,19vw,92px)!important}
+.gtile .gart svg,.gtile.gwide .gart svg{height:100%!important; width:auto!important; max-width:100%}
+.gart .mc{width:clamp(40px,12.5vw,60px)!important; height:clamp(58px,18vw,86px)!important; font-size:clamp(20px,6.4vw,30px)!important}
+.gart:has(.mc){height:clamp(64px,21vw,98px)!important}
+.gtile b,.gtile.gwide .gtxt b{font-size:clamp(20px,6vw,28px)!important}
+.gtile span,.gtile.gwide .gtxt span{font-size:clamp(10px,2.9vw,12.5px)!important; -webkit-line-clamp:2!important}
+.gtile em{font-size:clamp(8px,2.3vw,10px)!important}
+@media (max-height:700px){ .gtile span,.gtile.gwide .gtxt span{display:none!important} }
+.gtile span,.gtile.gwide .gtxt span{display:-webkit-box!important; -webkit-box-orient:vertical; overflow:hidden; line-height:1.25!important; max-height:2.5em}
+/* fit pass: art never makes a tile taller than its square */
+.gtile .gart,.gtile.gwide .gart,.gart:has(.mc){height:clamp(46px,17.5vw,96px)!important; margin:0!important}
+.gart .mc{width:clamp(32px,10.6vw,58px)!important; height:clamp(46px,15.4vw,84px)!important; font-size:clamp(17px,5.6vw,30px)!important}
+.gtile{gap:3px!important}
+@media (max-width:359px){ .gtile span,.gtile.gwide .gtxt span{display:none!important} }
+
+/* ---------- fit to the real height: collapsible paytable, shorter message line ---------- */
+.clPay{display:none} .clPay.open{display:grid; animation:clUp .4s cubic-bezier(.2,1.1,.3,1) both}
+.clPT{align-self:center; display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:99px; border:1px solid rgba(255,214,120,.4); background:rgba(0,0,0,.4); color:#ffe7a1; font:800 10px/1 var(--ui,sans-serif); letter-spacing:.14em; text-transform:uppercase; transition:background .2s,transform .2s}
+.clPT i{width:7px; height:7px; border-right:2px solid #ffd777; border-bottom:2px solid #ffd777; transform:rotate(45deg) translate(-1px,-1px); transition:transform .3s} .clPT.on i{transform:rotate(225deg) translate(-1px,-1px)} .clPT:active{transform:scale(.94)}
+.clMain{min-height:120px}
+#classic{gap:6px}
+#clMsg{min-height:38px!important; display:flex; align-items:center; justify-content:center}

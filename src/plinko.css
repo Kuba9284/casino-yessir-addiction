@@ -1,0 +1,38 @@
+/* ---------- plinko ---------- */
+#pl{--heat:0}
+#pl::before{content:''; position:absolute; inset:0; pointer-events:none; z-index:0; opacity:calc(.25 + var(--heat)*.75); background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--brass-hi) 22%,transparent),transparent 62%),radial-gradient(circle at 15% 90%,rgba(120,90,255,.18),transparent 50%),radial-gradient(circle at 90% 70%,rgba(0,220,200,.14),transparent 50%); animation:plAur 9s ease-in-out infinite alternate}
+@keyframes plAur{from{filter:hue-rotate(0deg) brightness(.9)} to{filter:hue-rotate(40deg) brightness(1.15)}}
+#pl>*{position:relative; z-index:1}
+.plBoard{position:relative; justify-self:center; width:min(100%,420px); border-radius:20px; border:1px solid var(--brass-lo); background:linear-gradient(180deg,rgba(6,10,28,.55),rgba(3,6,18,.7)); box-shadow:0 0 calc(16px + 34px*var(--heat)) rgba(255,214,120,calc(.14 + .42*var(--heat))),inset 0 0 26px rgba(120,140,255,.14); overflow:hidden; transition:box-shadow .3s}
+.plBoard::after{content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%); background-size:260% 100%; animation:plSheen 6s linear infinite}
+@keyframes plSheen{from{background-position:130% 0} to{background-position:-130% 0}}
+#plCv{display:block; width:100%; height:clamp(250px,44vh,440px); touch-action:manipulation; cursor:pointer}
+#plHist{display:flex; gap:5px; flex-wrap:wrap; justify-content:center; min-height:24px}
+#plHist i{font:800 11px/1 var(--ui); font-style:normal; min-width:30px; height:22px; padding:0 5px; border-radius:11px; display:grid; place-items:center; color:#fff; border:1px solid rgba(255,255,255,.4); animation:plPill .4s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes plPill{from{transform:scale(.3); opacity:0} to{transform:none; opacity:1}}
+.plCtl{display:grid; gap:7px; justify-self:center; width:min(100%,420px)}
+.plRow{display:flex; align-items:center; gap:8px; min-width:0}
+.plRow>span{flex:0 0 48px; font:700 10px/1 var(--ui); letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+.plRow .seg{flex:1 1 auto; min-width:0}
+.plRow .seg button{flex:1; padding:8px 4px}
+.plRow .seg button.lock{opacity:.45}
+.plRow em{flex:0 0 auto; font:700 10px/1.2 var(--ui); font-style:normal; color:var(--brass); text-align:right; max-width:42%}
+#plAuto.on{background:linear-gradient(#e4584b,#a02820); color:#fff}
+.gtile.gwide{grid-column:1/-1; aspect-ratio:auto!important; display:flex; align-items:center; justify-content:center; gap:14px; padding:10px 14px; text-align:left}
+.gtile.gwide .gart{flex:0 0 auto; margin:0}
+.gtile.gwide .gart svg{width:96px; height:64px}
+.gtile.gwide .gtxt{display:grid; gap:3px; min-width:0}
+.gtile.gwide .gtxt span{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:11px}
+@media (max-height:700px){ .gtile.gwide .gtxt span{display:none} .gtile.gwide{padding:6px 12px} .gtile.gwide .gart svg{width:78px; height:52px} #plCv{height:clamp(220px,40vh,440px)} }
+@media (prefers-reduced-motion:reduce){ #pl::before,.plBoard::after{animation:none} }
+
+.plBoard{--lc:rgba(255,214,120,1); transition:box-shadow .5s,border-color .5s}
+.plBoard{border-color:color-mix(in srgb,var(--lc) 55%,var(--brass-lo)); box-shadow:0 0 calc(16px + 34px*var(--heat)) color-mix(in srgb,var(--lc) calc(14% + 40%*var(--heat)),transparent),inset 0 0 26px rgba(120,140,255,.14)}
+.plBoard.hot::before{content:''; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit; box-shadow:inset 0 0 34px rgba(255,140,50,.55),inset 0 -30px 40px rgba(255,90,30,.35); animation:plFire .7s ease-in-out infinite alternate}
+@keyframes plFire{from{opacity:.55; filter:hue-rotate(-10deg)} to{opacity:1; filter:hue-rotate(15deg)}}
+.plBoard.punch{animation:plPunch .55s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes plPunch{0%{transform:scale(1)} 25%{transform:scale(1.03); filter:brightness(1.35)} 100%{transform:scale(1); filter:none}}
+#plDrop{position:relative; overflow:hidden}
+#plDrop.cd{opacity:.8}
+#plDrop.cd::after{content:''; position:absolute; left:0; bottom:0; height:100%; width:calc(var(--cd,0)*100%); background:rgba(0,0,0,.38); pointer-events:none; transition:none}
+.plBoard::after{z-index:2}

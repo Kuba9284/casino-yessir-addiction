@@ -1,0 +1,5 @@
+const fs=require('fs'); const RGK=new Function(fs.readFileSync('/home/claude/rogue_core.js','utf8')+';return RGK;')();
+const K=RGK; const big={}; let n=0,N=400000;
+for(let i=0;i<N;i++){ const run=K.newRun(1); const g=K.spin(run); const o=K.settle(run,g); for(const t of o.trig){ let v=0; if(t==='hold') v=K.holdPlan(run,g).total; else if(t==='free') v=K.freePlan(run,8).total; else if(t==='chest'){ const p=K.chestPlan(run); let pk=p.picks,m=1,j=0,tt=0; while(pk-->0&&j<p.chests.length){ const c=p.chests[j++]; if(c.t==='cash') tt+=c.v*m; else if(c.t==='x2') m*=2; else pk++; } v=tt; } else if(t==='wheel'){ const s=K.wheelSegs(run); v=s[K.wheelPick(run,s)].v||0; } else if(t==='drop') v=K.dropPlan(run).balls.reduce((a,b)=>a+b.pay,0); (big[t]=big[t]||[]).push(v); }
+  if(o.win>0) (big.base=big.base||[]).push(o.win); }
+for(const k in big){ const a=big[k].sort((x,y)=>x-y); const sum=a.reduce((x,y)=>x+y,0); console.log(k.padEnd(6),'n',a.length,'mean/trigger',(sum/a.length).toFixed(2),'perSpin',(sum/N).toFixed(3),'p50',a[a.length>>1].toFixed(1),'p99',a[Math.floor(a.length*.99)].toFixed(1),'max',a[a.length-1].toFixed(0)); }

@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(); const p=await b.newPage({viewport:{width:390,height:844}});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://127.0.0.1:9912/off.html#nointro'); await p.waitForTimeout(1200);
+await p.screenshot({path:'/tmp/lobby_off.png'});
+await p.evaluate(()=>document.querySelector('#gMg').click()); await p.waitForTimeout(1500);
+await p.evaluate(()=>{ const m=document.querySelector('#act_mgyes'); if(m) m.click(); }); await p.waitForTimeout(3500);
+console.log('mega active',await p.evaluate(()=>!!document.querySelector('#mega')&&!document.querySelector('#mega').hidden));
+await p.screenshot({path:'/tmp/mega_off.png'});
+console.log('errs',errs); await b.close();})();
