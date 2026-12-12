@@ -169,6 +169,7 @@ js=open('/home/claude/v3.js').read()
 head=head.replace('+ $10,000','@@A@@').replace('+ $1,000','@@B@@').replace('@@A@@','+ $1,000,000').replace('@@B@@','+ $100,000').replace('id="dBalIn" min="0" step="100" value="10000"','id="dBalIn" min="0" step="10000" value="1000000"').replace('id="bal">$10,000','id="bal">$1,000,000')
 assert '/*@@BJ@@*/' in js
 js=js.replace('/*@@BJ@@*/',open('/home/claude/bj.js').read()+open('/home/claude/games.js').read()+open('/home/claude/plinko.js').read()+open('/home/claude/mega.js').read()+open('/home/claude/classic.js').read()+open('/home/claude/intro.js').read()+(open('/home/claude/rogue_core.js').read()+open('/home/claude/rogue.js').read()+open('/home/claude/rogue_mini.js').read() if OFF else ''))
+if OFF: js=js.replace("tabs=['Sound','Display','Play','Account']","tabs=['Sound','Display','Play']")
 js=js.replace('/*@@ONLINE@@*/',open('/home/claude/offline.js').read() if OFF else open('/home/claude/online.js').read()+open('/home/claude/admin.js').read().replace('/*@@ADMPUB@@*/null',open('/home/claude/admin_pub.json').read()))
 open('/home/claude/offline.html' if OFF else '/home/claude/99g1c.html','w').write(head+'<script>\n'+js+'\n</script>\n')
 print('built',len(head)+len(js))

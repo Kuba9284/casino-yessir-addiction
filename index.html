@@ -3179,7 +3179,7 @@ function openHistory(){
 let setTab='Sound';
 function openSettings(){
   const sel=(id,opts,cur)=>`<select id="${id}">${opts.map(a=>`<option value="${a[0]}" ${String(cur)===String(a[0])?'selected':''}>${a[1]}</option>`).join('')}</select>`;
-  const adm=olAdmin(), tabs=['Sound','Display','Play','Account'].concat(adm?['Admin']:[]); if(!tabs.includes(setTab)) setTab='Sound';
+  const adm=olAdmin(), tabs=['Sound','Display','Play'].concat(adm?['Admin']:[]); if(!tabs.includes(setTab)) setTab='Sound';
   const pane=(n,h)=>`<div class="sPane" data-t="${n}" ${n===setTab?'':'hidden'}>${h}</div>`;
   openModal({title:'Settings',html:`<div class="dtabs sTabs">${tabs.map(t=>`<button type="button" data-t="${t}" class="${t===setTab?'act':''}">${t}</button>`).join('')}</div>`+
   pane('Sound',`<div class="field"><label>Sound effects</label><input type="range" id="sSfx" min="0" max="100" value="${Math.round(ui.sfx*100)}"></div>
@@ -5143,6 +5143,10 @@ function olSchedule(){} function acctSchedule(){} function livePush(){} function
 { const g=$('.games'); if(g&&!$('#gMg')){ const a=document.createElement('button'); a.className='gtile gwide'; a.id='gMg';
   a.innerHTML='<div class="gart"><svg viewBox="0 0 120 70" width="120" height="70"><rect x="2" y="2" width="116" height="66" rx="10" fill="#10122a" stroke="#7fd0ff" stroke-width="3"/>'+Array.from({length:12},(_,i)=>`<use href="#s-${['SEVEN','DIAMOND','CROWN','BELL'][i%4]}" x="${8+(i%6)*17}" y="${i<6?10:36}" width="15" height="24"/>`).join('')+'</svg></div><div class="gtxt"><b>Mega machine</b><span>20 &times; 50 reels, free spin gift</span><em id="gMgStat">Test build: 50 free spins</em></div>';
   g.appendChild(a); a.onclick=()=>{ wake(); Snd.click(); if(typeof gmBusy==='function'&&gmBusy()) return; megaOffer(50); }; } }
+/* the shared slot code reads a few admin and online globals: neutral versions so nothing throws */
+const ADM={t0:Date.now(),q:[],pj:null,lock:false,cine:null,roster:new Map(),sel:null,discreet:true,seen:new Set(),peer:null,cmdSig:'',view:null,fxBusy:false}; let CINE_MS=0;
+function olAdmin(){ return false; } function olFeed(){} function olRetire(){} function admTakeForce(){ return null; } function admCineSpin(){} function openOnline(){ toast('Leaderboards are not in the offline test build'); }
+function acctLogin(){ toast('Accounts are not in the offline test build'); } function acctConfirm(){ toast('There is no account in the offline test build'); }
 
 /* ============================== INIT ============================== */
 setInterval(()=>{ if(state.paused||state.busy||$('#modal').classList.contains('open')||document.hidden) return; const r=reels[vr(5)], el=r.strip.children[1+vr(3)]; if(el&&!el.classList.contains('pop')&&!el.classList.contains('scat')){ el.classList.remove('wink'); void el.getBoundingClientRect(); el.classList.add('wink'); setTimeout(()=>el.classList.remove('wink'),1000); } },2600);
