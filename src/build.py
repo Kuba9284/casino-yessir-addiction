@@ -1,5 +1,12 @@
 import re, urllib.parse, os
 OFF=os.environ.get('OFFLINE')=='1'
+def LANG_JS():
+    import json
+    pairs=[]
+    for l in open('/home/claude/lang_ru.tsv',encoding='utf-8').read().split('\n'):
+        if not l.strip() or l.startswith('#') or '\t' not in l: continue
+        a,b=l.split('\t',1); pairs.append([a.strip(),b.strip()])
+    return 'const RU_PAIRS='+json.dumps(pairs,ensure_ascii=False)+';\n'+open('/home/claude/lang.js').read()+'\n'
 s=open('/home/claude/gilded-sevens.html').read()
 head=s[:s.index('<script>')]
 def rep(a,b,count=1):
@@ -168,8 +175,17 @@ rep('</style>',open('/home/claude/v3.css').read()+open('/home/claude/bj.css').re
 js=open('/home/claude/v3.js').read()
 head=head.replace('+ $10,000','@@A@@').replace('+ $1,000','@@B@@').replace('@@A@@','+ $1,000,000').replace('@@B@@','+ $100,000').replace('id="dBalIn" min="0" step="100" value="10000"','id="dBalIn" min="0" step="10000" value="1000000"').replace('id="bal">$10,000','id="bal">$1,000,000')
 assert '/*@@BJ@@*/' in js
-js=js.replace('/*@@BJ@@*/',open('/home/claude/bj.js').read()+open('/home/claude/games.js').read()+open('/home/claude/plinko.js').read()+open('/home/claude/mega.js').read()+open('/home/claude/classic.js').read()+open('/home/claude/intro.js').read()+(open('/home/claude/rogue_core.js').read()+open('/home/claude/rogue.js').read()+open('/home/claude/rogue_mini.js').read() if OFF else ''))
+js=js.replace('/*@@BJ@@*/',(LANG_JS() if OFF else '')+open('/home/claude/bj.js').read()+open('/home/claude/games.js').read()+open('/home/claude/plinko.js').read()+open('/home/claude/mega.js').read()+open('/home/claude/classic.js').read()+(open('/home/claude/intro.js').read().replace("const words=t=>{ let k=0;","const words=t=>{ t=trx(t); let k=0;").replace("const split=t=>{ let k=0;","const split=t=>{ t=trx(t); let k=0;") if OFF else open('/home/claude/intro.js').read())+(open('/home/claude/rogue_core.js').read()+open('/home/claude/rogue.js').read()+open('/home/claude/rogue_mini.js').read()+'\ni18nApply();\n' if OFF else ''))
+if OFF:
+    js=js.replace("<div class=\"field\"><div><label for=\"sRc\">Reality check</label>","<div class=\"field\"><div><label>Rogue Run</label><small>Roguelike slots inside the Slots game</small></div><div class=\"seg\" id=\"sRg\">${[[true,'On'],[false,'Off']].map(a=>`<button data-v=\"${a[0]}\" class=\"${((ui.rgOn===true)===a[0])?'on':''}\">${a[1]}</button>`).join('')}</div></div>\n    <div class=\"field\"><div><label for=\"sRc\">Reality check</label>")
+    js=js.replace("pane('Display',`<div class=\"field\">","pane('Display',`<div class=\"field\"><div><label for=\"sLang\">Language</label><small>Switches every text in the game</small></div>${sel('sLang',[['ru','Русский'],['en','English']],ui.lang||'ru')}</div>\n    <div class=\"field\">")
+    js=js.replace("$('#sAcct',c).onclick=()=>acctLogin();","$('#sLang',c).onchange=e=>{ ui.lang=e.target.value; save(); i18nApply(); wake(); }; $$('#sRg button',c).forEach(b=>b.onclick=()=>{ ui.rgOn=b.dataset.v==='true'; $$('#sRg button',c).forEach(x=>x.classList.toggle('on',x===b)); rgApplyOn(); save(); wake(); Snd.click(); }); $('#sAcct',c).onclick=()=>acctLogin();")
 if OFF: js=js.replace("tabs=['Sound','Display','Play','Account']","tabs=['Sound','Display','Play']")
 js=js.replace('/*@@ONLINE@@*/',open('/home/claude/offline.js').read() if OFF else open('/home/claude/online.js').read()+open('/home/claude/admin.js').read().replace('/*@@ADMPUB@@*/null',open('/home/claude/admin_pub.json').read()))
-open('/home/claude/offline.html' if OFF else '/home/claude/99g1c.html','w').write(head+'<script>\n'+js+'\n</script>\n')
-print('built',len(head)+len(js))
+html=head+'<script>\n'+js+'\n</script>\n'
+if OFF:
+    # Cyrillic-capable partners for the Latin-only display fonts
+    html=html.replace("family=Bodoni+Moda:","family=Playfair+Display:ital,wght@0,500..900;1,500..900&family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@400;700&family=Bodoni+Moda:",1)
+    html=html.replace("'Barlow Condensed','Arial Narrow'","'Barlow Condensed','Roboto Condensed','Arial Narrow'").replace("'Bodoni Moda','Didot'","'Bodoni Moda','Playfair Display','Didot'").replace("'Barlow',system-ui","'Barlow','Roboto',system-ui").replace('"Barlow Condensed",sans-serif','"Barlow Condensed","Roboto Condensed",sans-serif')
+open('/home/claude/offline.html' if OFF else '/home/claude/99g1c.html','w').write(html)
+print('built',len(html))

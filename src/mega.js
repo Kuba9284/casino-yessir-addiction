@@ -91,7 +91,7 @@ function mgPaint(){ $('#mgLeft').textContent=mg.left; $('#mgTot').textContent=fm
 function mgIdle(){ return !state.busy&&!state.fs&&!mg.active&&!mg.offering&&!(typeof gmBusy==='function'&&gmBusy())&&!(typeof bj!=='undefined'&&bj.busy)&&!document.body.classList.contains('dbg'); }
 function megaOffer(n,resume){ n=Math.max(1,Math.min(500,Math.floor(n)||0)); if(!n||mg.offering||mg.active) return;
   let tries=0; const go=()=>{ if(!mgIdle()){ if(++tries<90) setTimeout(go,1500); return; } mg.offering=true; wake(); Snd.click(); Hap.go([30,40,30]);
-    let yes=false; openModal({title:'Are you crazy?',html:`<p>${resume?'You still have':'You got'} <b>${n}</b> free spin${n===1?'':'s'} on the <b>20 &times; 26</b> machine.</p><p class="big" style="text-align:center">Are you crazy enough?</p>`,
+    let yes=false; openModal({title:'Are you crazy?',html:`<p>${resume?'You still have':'You got'} ${n} free spin${n===1?'':'s'} on the 20 &times; 26 machine.</p><p class="big" style="text-align:center">Are you crazy enough?</p>`,
       actions:[{id:'mgyes',label:'Yes, I am crazy',cls:'btn gold',fn:()=>{ yes=true; closeModal(); }}],
       onClose:()=>{ mg.offering=false; if(yes){ megaOpen(n); } else { try{ ui.mg=null; save(); }catch(_){} toast('Maybe next time'); } } });
     ui.mg={left:n,bet:state.bet}; save(); }; go(); }

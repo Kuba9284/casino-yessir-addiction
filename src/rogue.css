@@ -300,3 +300,5 @@ body.rgOn .pcoin,body.rgOn .pspark,body.rgOn .cflash,body.rgOn .cbeam,body.rgOn 
 .gtile{position:relative}
 .rgNew{position:absolute;right:8px;top:8px;z-index:3;font:800 8px/1 ui-sans-serif,system-ui;letter-spacing:.14em;font-style:normal;color:#2a1700;background:linear-gradient(#ffe38a,#e0a020);padding:4px 6px;border-radius:6px;box-shadow:0 0 12px rgba(255,200,60,.8);animation:rgNewP 1.4s ease-in-out infinite;pointer-events:none}
 @keyframes rgNewP{50%{transform:scale(1.12) rotate(-3deg);box-shadow:0 0 20px rgba(255,200,60,1)}}
+
+body.rgOff #chRogue,body.rgOff .rgNew{display:none!important}

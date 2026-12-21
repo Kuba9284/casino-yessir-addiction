@@ -4,6 +4,10 @@ A play-money casino in one HTML file (`index.html`). **This is the offline test 
 
 Play money only. Nothing here is real gambling.
 
+## Language and settings
+- The whole game is **Russian by default**. Settings > Display > **Language** switches Russian / English at any time (the choice is saved).
+- **Rogue Run is OFF by default.** Turn it on in Settings > Play > **Rogue Run**; until then its button and the NEW badge are hidden.
+
 ## What is new: Rogue Run
 Open **Slots**, then press **ROGUE RUN**. A skeuomorphic cabinet (chrome and lacquer, seven segment displays, lit arcade buttons, dot matrix strip, coin slot and tray) hosts a roguelike climb:
 

@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const errs=[]; p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1])); 
 await p.goto('http://127.0.0.1:9912/off.html#nointro'); await p.waitForTimeout(1500);
 const click=s=>p.evaluate(s=>{ const e=[...document.querySelectorAll(s)].find(x=>x.offsetParent!==null)||document.querySelector(s); if(!e) return false; e.click(); return true; },s);
-const txt=t=>p.evaluate(t=>{ const e=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&x.textContent.trim()===t); if(e){ e.click(); return true;} return false; },t);
+const txt=t=>p.evaluate(t=>{ const e=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&(x.textContent.trim()===t||x.textContent.trim()===({Settings:'Настройки',Display:'Экран',Play:'Игра',Sound:'Звук'}[t]))); if(e){ e.click(); return true;} return false; },t);
 const bal=()=>p.evaluate(()=>document.querySelector('#bal')?.textContent);
 await click('#gSlots'); await p.waitForTimeout(1500);
 await click('#btnMenu'); await p.waitForTimeout(800); console.log('menu:',await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.textContent.trim()).filter(Boolean).join(' | ')));
