@@ -1332,3 +1332,133 @@ top	топ
 free	бесплатно
 real	настоящий
 live	live
+Claw Machine	Хватайка
+CAT PLUSH EDITION	ПЛЮШЕВЫЕ КОТЫ
+PLUSH PARADISE	ПЛЮШЕВЫЙ РАЙ
+Grab a plush cat, get paid	Достаньте кота и получите деньги
+{1} prizes won	Призов выиграно: {1}
+prizes	призы
+Back to the lobby	Назад в лобби
+Change view	Сменить вид
+Joystick	Джойстик
+TILT	ТИЛТ
+Insert a coin to play	Бросьте монету, чтобы играть
+Insert a coin first	Сначала бросьте монету
+1 coin = 1 play	1 монета = 1 игра
+GRIP METER	СИЛА ХВАТА
+NEXT: STRONG GRIP	ДАЛЬШЕ: СИЛЬНЫЙ ХВАТ
+STRONG GRIP!	СИЛЬНЫЙ ХВАТ!
+PLAY	ИГРА
+paid	оплачено
+DROP	БРОСИТЬ
+Collection	Коллекция
+Rules & prizes	Правила и призы
+One play costs {1}	Одна игра стоит {1}
+STRONG GRIP! Move the stick, then DROP	СИЛЬНЫЙ ХВАТ! Наведите и жмите БРОСИТЬ
+Move the stick, then DROP	Наведите и жмите БРОСИТЬ
+Going down...	Опускаемся...
+Got one! Hold on...	Есть! Держим...
+Just a nudge	Только задели
+Nothing there	Пусто
+It slipped!	Выскользнул!
+Carrying it home...	Несём к выходу...
+Returning...	Возвращаемся...
+So close! It slipped out	Почти! Приз выскользнул
+You nudged it closer	Вы подтолкнули приз ближе
+So close!	Почти получилось!
+No luck this time	В этот раз не повезло
+Restocking the machine...	Пополняем автомат...
+YOU WON A PRIZE!	ВЫ ВЫИГРАЛИ ПРИЗ!
+NEW IN YOUR COLLECTION	НОВИНКА В КОЛЛЕКЦИИ
+Collect	Забрать
+Nice catch!	Отличный улов!
+First plush	Первая игрушка
+You won your first claw prize	Вы выиграли первый приз в «Хватайке»
+Cat collector	Коллекционер котов
+You collected every prize	Вы собрали все призы
+{1} / {2} collected	Собрано: {1} из {2}
+Mystery capsule	Капсула-сюрприз
+Golden Maneki	Золотой манэки
+Mystery	Сюрприз
+Legendary	Легендарный
+×1 to ×20	от ×1 до ×20
+Prize	Приз
+PRIZE	ПРИЗ
+Pays	Платит
+Perfect aim: weak / strong	Точный прицел: слабый / сильный
+Pay one coin, steer with the stick, press DROP before the timer ends.	Бросьте монету, ведите клешню джойстиком и нажмите БРОСИТЬ, пока идёт таймер.
+The claw swings on its cable. Wait for it to settle before you drop.	Клешня качается на тросе. Дайте ей успокоиться, прежде чем бросать.
+The closer to the middle of a plush, the better the grab. A green ring means a great aim.	Чем ближе к середине игрушки, тем крепче хват. Зелёное кольцо — отличный прицел.
+Every 6th play at the same coin size has a strong grip. The grip meter shows it.	Каждая 6-я игра с той же монетой — с сильным хватом. Это видно по шкале силы.
+A prize that slips may land closer to the hole. Anything that falls into the hole is yours.	Выскользнувший приз может упасть ближе к лунке. Всё, что упало в лунку, ваше.
+Every prize is paid at once as coins and added to your collection.	За каждый приз сразу платят монетами, а игрушка попадает в коллекцию.
+Your paid play is waiting. Press PLAY	Оплаченная игра ждёт. Нажмите ИГРА
+TILT! Easy on the glass	ТИЛТ! Осторожнее со стеклом
+Wait for the claw to finish	Дождитесь, пока клешня закончит
+Your play is saved for later	Игра сохранена на потом
+Net worth	Капитал
+BJ wins	Победы в БДж
+BJ streak	Серия в БДж
+Choose a username	Выберите имя пользователя
+Username	Имя пользователя
+3-14 letters, numbers, space . _ -	3–14 букв, цифр, пробел . _ -
+Use 3-14 letters, numbers, space . _ -	Используйте 3–14 букв, цифр, пробел . _ -
+That name is taken. Pick another.	Это имя занято. Выберите другое.
+That name is taken	Это имя занято
+Enter	Войти
+Leaderboard unavailable	Таблица лидеров недоступна
+Leaderboard unavailable ({1})	Таблица лидеров недоступна ({1})
+Online	Онлайн
+Could not reach the online relay	Не удалось связаться с онлайн-сервером
+Could not reach the backend URL	Не удалось связаться с сервером
+Read-only: you need interact access to appear on the board	Только чтение: чтобы попасть в таблицу, нужен доступ на взаимодействие
+Could not submit your score	Не удалось отправить ваш результат
+Delete account?	Удалить аккаунт?
+This removes your username, your place on the leaderboard and ALL saved progress (balance, level, stats) from this device and the online list. It cannot be undone, and you will start fresh.	Это удалит ваше имя, место в таблице лидеров и ВЕСЬ сохранённый прогресс (баланс, уровень, статистику) с этого устройства и из онлайн-списка. Это нельзя отменить, вы начнёте с нуля.
+Yes, delete everything	Да, удалить всё
+Cancel	Отмена
+Deleting your account…	Удаляем ваш аккаунт…
+Waiting for winners… hit a win and you are the first name on this bar.	Ждём победителей… сорвите выигрыш, и ваше имя будет первым на этой панели.
+You	Вы
+Offline: online mode is not connected here.	Офлайн: онлайн-режим здесь не подключён.
+No players yet. Pick a nickname and play to be the first.	Игроков пока нет. Выберите ник и играйте, чтобы стать первым.
+Connected through the Claude artifact	Подключено через артефакт Claude
+players here now	игроков сейчас здесь
+Connected to your backend URL	Подключено к вашему серверу
+Connected through the public relay	Подключено через публичный сервер
+players active	игроков активно
+(scores last about 12 hours without play)	(результаты хранятся около 12 часов без игры)
+Offline. Could not reach the online relay. It retries when your connection returns.	Офлайн. Не удалось связаться с онлайн-сервером. Повторим, когда появится связь.
+Nickname	Ник
+Live big wins	Крупные выигрыши вживую
+Save nickname	Сохранить ник
+Nickname: 3-14 letters, numbers, space . _ -	Ник: 3–14 букв, цифр, пробел . _ -
+Welcome, {1}	Добро пожаловать, {1}
+Account password changed. Logged out.	Пароль аккаунта изменён. Вы вышли.
+Loading your progress from your other device…	Загружаем ваш прогресс с другого устройства…
+Too many attempts. Try again in a few minutes.	Слишком много попыток. Повторите через несколько минут.
+Logged in. Loading your progress…	Вы вошли. Загружаем ваш прогресс…
+Wrong password for that email.	Неверный пароль для этой почты.
+Could not reach the server. Try again.	Не удалось связаться с сервером. Повторите попытку.
+Could not create the account. Try again.	Не удалось создать аккаунт. Повторите попытку.
+Account created	Аккаунт создан
+Email account	Аккаунт по почте
+Log in with email	Войти по почте
+Logged in as	Вы вошли как
+. Your progress is saved to this account and follows you to every device you log in on. Switching back to a device loads the latest progress.	. Прогресс сохраняется в этом аккаунте и следует за вами на каждое устройство, где вы входите. При возвращении на устройство загружается последний прогресс.
+Optional. Log in on a second device to continue with the same balance, level and stats. New email? An account is created from this device's progress. Existing email? This device loads the account's progress instead. Play-money game: do not reuse a real password.	Необязательно. Войдите на втором устройстве, чтобы продолжить с тем же балансом, уровнем и статистикой. Новая почта? Аккаунт создаётся из прогресса этого устройства. Почта уже есть? Это устройство загрузит прогресс аккаунта. Игра на игровые деньги: не используйте настоящий пароль.
+Email	Почта
+Password	Пароль
+6+ characters	6+ символов
+Log out of this device	Выйти на этом устройстве
+Logged out. Progress stays on this device.	Вы вышли. Прогресс остаётся на этом устройстве.
+Log in / create	Войти / создать
+Enter a valid email address.	Введите корректный адрес почты.
+Password needs 6 or more characters.	Пароль должен быть не короче 6 символов.
+Online server is not set up.	Онлайн-сервер не настроен.
+Working…	Работаем…
+Saved on this device only (offline)	Сохранено только на этом устройстве (офлайн)
+Debug is disabled in online mode	Отладка отключена в онлайн-режиме
+Manage	Управление
+Log in	Войти
+Log out	Выйти

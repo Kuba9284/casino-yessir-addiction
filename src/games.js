@@ -26,7 +26,7 @@ async function gmWin(pay,bet,from){
   ban.classList.add('out'); $('#rays').classList.remove('on'); await sleep(450); if(tok===state.presId) ban.className=''; return tok===state.presId;
 }
 function gmWinClear(){ state.presId++; $('#banner').className=''; $('#rays').classList.remove('on'); }
-function gmBusy(){ return !!(rl.busy||cr.busy||pl.balls.length||pl.bn||(typeof mg!=='undefined'&&(mg.active||mg.offering))||(typeof cl!=='undefined'&&cl.active)||(typeof rg!=='undefined'&&rg.active)); }
+function gmBusy(){ return !!(rl.busy||cr.busy||pl.balls.length||pl.bn||(typeof mg!=='undefined'&&(mg.active||mg.offering))||(typeof cl!=='undefined'&&cl.active)||(typeof rg!=='undefined'&&rg.active)||(typeof cw!=='undefined'&&cw.active)); }
 function gmEnter(g){
   wake(); Snd.click(); if(!window.__olGate(()=>gmEnter(g))) return; game=g; $('#welcome').className='gone';
   $('#stage').hidden=true; $('#bj').hidden=true; ['rl','cr','pl'].forEach(k=>{ const e=$('#'+k); if(e) e.hidden=g!==k; }); const host=$('#'+g+'fx'); ['banner','flash','ring','rays'].forEach(id=>host.appendChild($('#'+id)));
